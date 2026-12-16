@@ -29,16 +29,6 @@
         }
       }
     },
-    "trafficQuota": {
-      "title": "Traffic control",
-      "fields": {
-        "enable": "Daily proxy cap",
-        "limit": "Daily limit"
-      },
-      "tooltips": {
-        "enable": "When today's proxied traffic reaches the limit, system proxy and TUN turn off until local midnight. Direct traffic is not counted."
-      }
-    },
     "proxyControl": {
       "tooltips": {
         "systemProxy": "オペレーティングシステムのプロキシ設定を変更します。有効にできない場合は、手動でオペレーティングシステムのプロキシ設定を変更してください。",
@@ -421,6 +411,7 @@
         "appLogMaxSize": "App Log Max Size",
         "appLogMaxCount": "App Log Max Count",
         "autoCloseConnections": "接続を自動的に閉じる",
+        "autoSwitchSelectorGroup": "ノード選択時にグループを連動",
         "autoCheckUpdate": "自動更新チェック",
         "enableBuiltinEnhanced": "組み込み拡張機能を有効にする",
         "proxyLayoutColumns": "プロキシページのレイアウト列数",
@@ -432,6 +423,7 @@
       },
       "tooltips": {
         "autoCloseConnections": "プロキシグループで選択されたノードまたはプロキシモードが変更されたときに、既存の接続を閉じます。",
+        "autoSwitchSelectorGroup": "ルールモードで、ルールの通信が通らないグループのノードを選択すると、そのグループを含む最初の select グループも当該グループに切り替えます。",
         "enableBuiltinEnhanced": "設定ファイルの互換性処理",
         "autoDelayDetection": "バックグラウンドで現在のノードのレイテンシーを定期的にテストします",
         "defaultLatencyTest": "HTTPクライアントリクエストテストにのみ使用され、設定ファイルには影響しません。"
@@ -453,7 +445,6 @@
         "update": "更新"
       },
       "messages": {
-        "breakChangeError": "このバージョンは重大な更新であり、アプリケーション内での更新はサポートされていません。アンインストールしてから手動でダウンロードしてインストールしてください。",
         "available": "新しいバージョンが利用可能です"
       },
       "alerts": {
@@ -724,5 +715,12 @@
       "installing": "サービスをインストール中...",
       "uninstalling": "サービスをアンインストール中..."
     }
+  },
+  "search": {
+    "placeholder": "設定を検索",
+    "clear": "検索をクリア",
+    "back": "結果に戻る",
+    "results": "検索結果",
+    "empty": "設定が見つかりません"
   }
 }

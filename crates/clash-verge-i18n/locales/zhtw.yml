@@ -32,11 +32,6 @@ notifications:
   trafficQuotaReached:
     title: 每日代理上限
     body: 今日代理流量已達到上限，系統代理和 TUN 已關閉，本地午夜後重新計算。
-  updateReady:
-    title: Clash Verge 更新
-    body: 新版本（v{version}）已下載完成，是否立即安裝？
-    installNow: 立即安裝
-    later: 稍後
 service:
   adminInstallPrompt: 安裝 Clash Verge 服務需要管理員權限
   adminUninstallPrompt: 解除安裝 Clash Verge 服務需要管理員權限

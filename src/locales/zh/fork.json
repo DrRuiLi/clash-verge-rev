@@ -1,0 +1,32 @@
+{
+  "nav": "流 量",
+  "page": {
+    "title": "流量",
+    "ranges": {
+      "today": "今日",
+      "week": "本周",
+      "month": "本月"
+    },
+    "proxy": "代理",
+    "direct": "直连",
+    "upload": "上传",
+    "download": "下载",
+    "apps": "应用程序",
+    "unknownApp": "未知",
+    "otherApps": "其他",
+    "empty": "该时段还没有记录到流量。",
+    "quotaReached": "今日代理流量已达上限，系统代理和 TUN 将保持关闭，直到本地午夜。",
+    "quotaRemaining": "今日剩余",
+    "caption": "仅统计 Clash Verge 运行期间观察到的流量，极短连接可能未被计入。"
+  },
+  "settings": {
+    "title": "流量控制",
+    "fields": {
+      "enable": "每日代理上限",
+      "limit": "每日限额"
+    },
+    "tooltips": {
+      "enable": "今日经过代理的流量达到限额后，关闭系统代理和 TUN，直到本地午夜。直连流量不计入。"
+    }
+  }
+}
