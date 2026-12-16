@@ -49,12 +49,12 @@ const SettingTrafficQuota = ({ onError }: Props) => {
   }
 
   return (
-    <SettingList title={t('settings.sections.trafficQuota.title')}>
+    <SettingList title={t('fork.settings.title')}>
       <SettingItem
-        label={t('settings.sections.trafficQuota.fields.enable')}
+        label={t('fork.settings.fields.enable')}
         extra={
           <TooltipIcon
-            title={t('settings.sections.trafficQuota.tooltips.enable')}
+            title={t('fork.settings.tooltips.enable')}
             sx={{ opacity: '0.7' }}
           />
         }
@@ -88,7 +88,7 @@ const SettingTrafficQuota = ({ onError }: Props) => {
           <Switch edge="end" />
         </GuardState>
       </SettingItem>
-      <SettingItem label={t('settings.sections.trafficQuota.fields.limit')}>
+      <SettingItem label={t('fork.settings.fields.limit')}>
         <TextField
           size="small"
           type="number"

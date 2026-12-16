@@ -1,4 +1,4 @@
-use crate::feat::traffic_quota::{self, TrafficStats};
+use crate::fork::traffic::{self, TrafficStats};
 
 #[tauri::command]
 #[specta::specta]

@@ -16,15 +16,13 @@ use parking_lot::Mutex;
 use serde::{Deserialize, Deserializer, Serialize};
 use serde_json::{Map, Value};
 use tauri_plugin_mihomo::models::{Connection, ConnectionMetaData, Connections};
+use tauri_plugin_notification::NotificationExt as _;
 
 use crate::{
     config::{Config, IVerge},
     core::{CoreManager, handle::Handle, manager::RunningMode},
     process::AsyncHandler,
-    utils::{
-        dirs,
-        notification::{NotificationEvent, notify_event},
-    },
+    utils::dirs,
 };
 
 const STORE_VERSION: u32 = 1;
@@ -271,8 +269,20 @@ async fn sample_once() {
         turn_proxy_off().await;
     }
     if decision.crossed {
-        notify_event(NotificationEvent::TrafficQuotaReached).await;
+        notify_quota_reached();
     }
+}
+
+fn notify_quota_reached() {
+    let title = clash_verge_i18n::t!("notifications.trafficQuotaReached.title");
+    let body = clash_verge_i18n::t!("notifications.trafficQuotaReached.body");
+    Handle::app_handle()
+        .notification()
+        .builder()
+        .title(title)
+        .body(body)
+        .show()
+        .ok();
 }
 
 async fn quota_settings() -> (bool, u64) {

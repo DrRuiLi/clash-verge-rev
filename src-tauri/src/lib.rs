@@ -7,6 +7,7 @@ mod constants;
 mod core;
 mod enhance;
 mod feat;
+mod fork;
 pub mod ipc;
 mod process;
 pub mod utils;
@@ -50,7 +51,7 @@ mod app_init {
                     .default_version_comparator(|current, release| {
                         release.version > current
                             || (release.version == current
-                                && core::updater::same_core_remote_is_newer(
+                                && fork::version::same_core_remote_is_newer(
                                     &current.to_string(),
                                     &release.version.to_string(),
                                 ))
@@ -396,7 +397,7 @@ pub fn run() -> std::process::ExitCode {
             if session_end {
                 handle::Handle::global().set_is_exiting();
             }
-            feat::traffic_quota::flush_and_stop();
+            fork::on_shutdown();
             if session_end
                 && let Some(cleanup_result) = feat::clean_session_ending_with_hard_deadline()
             {

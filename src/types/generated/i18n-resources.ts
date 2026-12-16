@@ -37,6 +37,38 @@ export interface TranslationResources {
         title: string
       }
     }
+    fork: {
+      nav: string
+      page: {
+        apps: string
+        caption: string
+        direct: string
+        download: string
+        empty: string
+        otherApps: string
+        proxy: string
+        quotaReached: string
+        quotaRemaining: string
+        ranges: {
+          month: string
+          today: string
+          week: string
+        }
+        title: string
+        unknownApp: string
+        upload: string
+      }
+      settings: {
+        fields: {
+          enable: string
+          limit: string
+        }
+        title: string
+        tooltips: {
+          enable: string
+        }
+      }
+    }
     home: {
       components: {
         clashInfo: {
@@ -192,25 +224,6 @@ export interface TranslationResources {
           settings: string
         }
       }
-      trafficAccount: {
-        apps: string
-        caption: string
-        direct: string
-        download: string
-        empty: string
-        otherApps: string
-        proxy: string
-        quotaReached: string
-        quotaRemaining: string
-        ranges: {
-          month: string
-          today: string
-          week: string
-        }
-        title: string
-        unknownApp: string
-        upload: string
-      }
     }
     layout: {
       components: {
@@ -231,7 +244,6 @@ export interface TranslationResources {
             proxies: string
             rules: string
             settings: string
-            traffic: string
             unlock: string
           }
         }
@@ -1414,16 +1426,6 @@ export interface TranslationResources {
           }
           tooltips: {
             silentStart: string
-          }
-        }
-        trafficQuota: {
-          fields: {
-            enable: string
-            limit: string
-          }
-          title: string
-          tooltips: {
-            enable: string
           }
         }
       }

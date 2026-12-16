@@ -13,7 +13,7 @@ export const navigationItems = {
     path: '/connections',
   },
   traffic: {
-    label: 'layout.components.navigation.tabs.traffic',
+    label: 'fork.nav',
     path: '/traffic',
   },
   rules: { label: 'layout.components.navigation.tabs.rules', path: '/rules' },

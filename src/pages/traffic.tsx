@@ -39,12 +39,12 @@ const TrafficTotals = ({ usage }: { usage: TrafficPeriodUsage }) => {
   const { t } = useTranslation()
   const rows = [
     {
-      label: t('home.trafficAccount.proxy'),
+      label: t('fork.page.proxy'),
       up: usage.proxy_up,
       down: usage.proxy_down,
     },
     {
-      label: t('home.trafficAccount.direct'),
+      label: t('fork.page.direct'),
       up: usage.direct_up,
       down: usage.direct_down,
     },
@@ -65,10 +65,10 @@ const TrafficTotals = ({ usage }: { usage: TrafficPeriodUsage }) => {
         >
           <Typography variant="subtitle2">{row.label}</Typography>
           <Typography variant="body2" color="text.secondary">
-            {t('home.trafficAccount.upload')} {formatBytes(row.up)}
+            {t('fork.page.upload')} {formatBytes(row.up)}
           </Typography>
           <Typography variant="body2" color="text.secondary">
-            {t('home.trafficAccount.download')} {formatBytes(row.down)}
+            {t('fork.page.download')} {formatBytes(row.down)}
           </Typography>
           <Typography variant="body1" sx={{ fontWeight: 700 }}>
             {formatBytes(row.up + row.down)}
@@ -115,7 +115,7 @@ const TrafficPage = () => {
 
   return (
     <BasePage
-      title={t('home.trafficAccount.title')}
+      title={t('fork.page.title')}
       header={
         <ToggleButtonGroup
           exclusive
@@ -126,13 +126,13 @@ const TrafficPage = () => {
           }}
         >
           <ToggleButton value="today">
-            {t('home.trafficAccount.ranges.today')}
+            {t('fork.page.ranges.today')}
           </ToggleButton>
           <ToggleButton value="week">
-            {t('home.trafficAccount.ranges.week')}
+            {t('fork.page.ranges.week')}
           </ToggleButton>
           <ToggleButton value="month">
-            {t('home.trafficAccount.ranges.month')}
+            {t('fork.page.ranges.month')}
           </ToggleButton>
         </ToggleButtonGroup>
       }
@@ -141,7 +141,7 @@ const TrafficPage = () => {
         <Stack direction="row" spacing={1} sx={{ alignItems: 'center' }}>
           <DataUsageOutlinedIcon fontSize="small" />
           <Typography variant="body2" color="text.secondary">
-            {t('home.trafficAccount.caption')}
+            {t('fork.page.caption')}
           </Typography>
         </Stack>
         {quotaEnabled && quotaLimit > 0 && (
@@ -153,13 +153,13 @@ const TrafficPage = () => {
           >
             <Chip
               color={stats?.quota_tripped ? 'warning' : 'default'}
-              label={`${t('home.trafficAccount.quotaRemaining')} ${formatBytes(remaining)}`}
+              label={`${t('fork.page.quotaRemaining')} ${formatBytes(remaining)}`}
             />
           </Stack>
         )}
         {stats?.quota_tripped && (
           <Typography variant="body2" color="warning.main">
-            {t('home.trafficAccount.quotaReached')}
+            {t('fork.page.quotaReached')}
           </Typography>
         )}
         {usage &&
@@ -174,12 +174,12 @@ const TrafficPage = () => {
               <Table size="small">
                 <TableHead>
                   <TableRow>
-                    <TableCell>{t('home.trafficAccount.apps')}</TableCell>
+                    <TableCell>{t('fork.page.apps')}</TableCell>
                     <TableCell align="right">
-                      {t('home.trafficAccount.proxy')}
+                      {t('fork.page.proxy')}
                     </TableCell>
                     <TableCell align="right">
-                      {t('home.trafficAccount.direct')}
+                      {t('fork.page.direct')}
                     </TableCell>
                   </TableRow>
                 </TableHead>
@@ -188,9 +188,9 @@ const TrafficPage = () => {
                     <TableRow key={app.name}>
                       <TableCell>
                         {app.name === 'unknown'
-                          ? t('home.trafficAccount.unknownApp')
+                          ? t('fork.page.unknownApp')
                           : app.name === 'other'
-                            ? t('home.trafficAccount.otherApps')
+                            ? t('fork.page.otherApps')
                             : app.name}
                       </TableCell>
                       <TableCell align="right">
@@ -206,7 +206,7 @@ const TrafficPage = () => {
             ) : null}
           </>
         ) : (
-          <BaseEmpty textKey="home.trafficAccount.empty" />
+          <BaseEmpty textKey="fork.page.empty" />
         )}
       </Stack>
     </BasePage>
