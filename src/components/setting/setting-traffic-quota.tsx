@@ -27,7 +27,7 @@ const SettingTrafficQuota = ({ onError }: Props) => {
   const [draft, setDraft] = useState<string | null>(null)
 
   const onChangeData = (patch: Partial<IVergeConfig>) => {
-    mutateVerge({ ...verge, ...patch }, false)
+    mutateVerge((prev) => ({ ...prev, ...patch }))
   }
 
   const commitLimit = async () => {
