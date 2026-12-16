@@ -310,7 +310,7 @@ async fn turn_proxy_off() {
         enable_tun_mode: disable_tun.then_some(false),
         ..IVerge::default()
     };
-    if let Err(err) = super::patch_verge(&patch, false).await {
+    if let Err(err) = crate::feat::patch_verge(&patch, false).await {
         logging!(
             error,
             Type::ProxyMode,

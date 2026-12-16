@@ -32,11 +32,6 @@ notifications:
   trafficQuotaReached:
     title: Daily proxy cap
     body: Today's proxied traffic reached the limit. System proxy and TUN were turned off until midnight.
-  updateReady:
-    title: Atualização do Clash Verge
-    body: Uma nova versão (v{version}) foi baixada e está pronta para instalar.
-    installNow: Instalar agora
-    later: Depois
 service:
   adminInstallPrompt: A instalação do serviço do Clash Verge requer privilégios de administrador.
   adminUninstallPrompt: A desinstalação do serviço do Clash Verge requer privilégios de administrador.

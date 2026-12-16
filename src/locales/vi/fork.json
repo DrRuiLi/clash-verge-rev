@@ -1,0 +1,32 @@
+{
+  "nav": "Lưu lượng",
+  "page": {
+    "title": "Lưu lượng",
+    "ranges": {
+      "today": "Hôm nay",
+      "week": "Tuần này",
+      "month": "Tháng này"
+    },
+    "proxy": "Proxy",
+    "direct": "Trực tiếp",
+    "upload": "Tải lên",
+    "download": "Tải xuống",
+    "apps": "Ứng dụng",
+    "unknownApp": "Không rõ",
+    "otherApps": "Khác",
+    "empty": "Chưa ghi nhận lưu lượng trong khoảng thời gian này.",
+    "quotaReached": "Đã đạt hạn mức proxy hôm nay. Proxy hệ thống và TUN giữ tắt đến nửa đêm theo giờ địa phương.",
+    "quotaRemaining": "Còn lại hôm nay",
+    "caption": "Tổng chỉ gồm lưu lượng quan sát được khi Clash Verge đang chạy. Kết nối rất ngắn có thể bị bỏ sót."
+  },
+  "settings": {
+    "title": "Kiểm soát lưu lượng",
+    "fields": {
+      "enable": "Hạn mức proxy mỗi ngày",
+      "limit": "Hạn mức mỗi ngày"
+    },
+    "tooltips": {
+      "enable": "Khi lưu lượng qua proxy hôm nay đạt hạn mức, proxy hệ thống và TUN sẽ tắt đến nửa đêm theo giờ địa phương. Lưu lượng trực tiếp không được tính."
+    }
+  }
+}

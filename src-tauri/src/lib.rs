@@ -1,5 +1,10 @@
 #![allow(non_snake_case)]
+#![deny(clippy::expect_used, clippy::unwrap_used)]
 #![recursion_limit = "512"]
+// The app crate uses `pub` as its intra-crate visibility convention while the
+// library target exports a small surface; thinning these items is a separate
+// mechanical pass.
+#![allow(unreachable_pub)]
 
 mod cmd;
 pub mod config;
@@ -59,7 +64,6 @@ mod app_init {
                     .build(),
             )
             .plugin(tauri_plugin_clipboard_manager::init())
-            .plugin(tauri_plugin_process::init())
             .plugin(tauri_plugin_global_shortcut::Builder::new().build())
             .plugin(tauri_plugin_fs::init())
             .plugin(tauri_plugin_dialog::init())
@@ -159,7 +163,7 @@ fn handle_singleton_startup(
 }
 
 pub fn run() -> std::process::ExitCode {
-    #[cfg(all(target_os = "macos", not(debug_assertions), not(test), not(feature = "verge-dev")))]
+    #[cfg(all(target_os = "macos", not(debug_assertions), not(test)))]
     if utils::macos_launch_guard::enforce_before_initialization() == utils::macos_launch_guard::LaunchDisposition::Exit
     {
         return std::process::ExitCode::SUCCESS;
@@ -392,7 +396,7 @@ pub fn run() -> std::process::ExitCode {
         tauri::RunEvent::Exit => {
             // Windows session ending currently reaches Tao as WM_ENDSESSION and
             // destroys the loop without a preventable ExitRequested event.
-            // Quit flushes traffic stats itself; this covers the session-end path that skips quit.
+            // Quit and restart flush traffic stats themselves; this covers session end, which skips both.
             let session_end = !handle::Handle::global().is_exiting();
             if session_end {
                 handle::Handle::global().set_is_exiting();
