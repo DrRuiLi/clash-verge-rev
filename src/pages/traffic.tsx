@@ -128,9 +128,7 @@ const TrafficPage = () => {
           <ToggleButton value="today">
             {t('fork.page.ranges.today')}
           </ToggleButton>
-          <ToggleButton value="week">
-            {t('fork.page.ranges.week')}
-          </ToggleButton>
+          <ToggleButton value="week">{t('fork.page.ranges.week')}</ToggleButton>
           <ToggleButton value="month">
             {t('fork.page.ranges.month')}
           </ToggleButton>
@@ -175,12 +173,8 @@ const TrafficPage = () => {
                 <TableHead>
                   <TableRow>
                     <TableCell>{t('fork.page.apps')}</TableCell>
-                    <TableCell align="right">
-                      {t('fork.page.proxy')}
-                    </TableCell>
-                    <TableCell align="right">
-                      {t('fork.page.direct')}
-                    </TableCell>
+                    <TableCell align="right">{t('fork.page.proxy')}</TableCell>
+                    <TableCell align="right">{t('fork.page.direct')}</TableCell>
                   </TableRow>
                 </TableHead>
                 <TableBody>
